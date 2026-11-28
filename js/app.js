@@ -335,6 +335,17 @@ function renderToc() {
     return;
   }
 
+  // Identify chapter headings (H2 with "Capítulo X")
+  const chapterIndices = new Set();
+  state.headings.forEach((heading, i) => {
+    if (heading.level === 2 && /^Capítulo\s+\d+/i.test(heading.text || "")) {
+      chapterIndices.add(i);
+    }
+  });
+
+  // Build toggle states from localStorage
+  const toggled = JSON.parse(localStorage.getItem("lectorTocToggled") || "{}");
+
   for (const [index, heading] of state.headings.entries()) {
     const fullLabel = heading.text || "Sección sin título";
     const row = document.createElement("div");
@@ -349,6 +360,30 @@ function renderToc() {
     item.setAttribute("aria-label", fullLabel);
     if (fullLabel.length > 56) {
       item.title = fullLabel;
+    }
+
+    // Add toggle button for chapters
+    if (chapterIndices.has(index)) {
+      item.classList.add("has-toggle");
+
+      const toggle = document.createElement("span");
+      toggle.className = "toc-item__toggle";
+      toggle.setAttribute("role", "button");
+      toggle.setAttribute("tabindex", "0");
+      const initialState = toggled[index];
+      toggle.textContent = initialState !== undefined ? (initialState ? "−" : "+") : "−";
+      toggle.setAttribute("aria-label", fullLabel + ", colapsado");
+      toggle.dataset.chapterIndex = String(index);
+
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggled[index] = !toggled[index];
+        localStorage.setItem("lectorTocToggled", JSON.stringify(toggled));
+        toggle.textContent = toggled[index] ? "−" : "+";
+        toggleRows(index, toggled[index], chapterIndices, state.headings);
+      });
+
+      item.append(toggle);
     }
 
     const label = document.createElement("span");
@@ -372,6 +407,77 @@ function renderToc() {
     row.append(item, info);
     tocList.append(row);
   }
+
+  // Apply saved toggle states on initial render
+  Object.keys(toggled).forEach((key) => {
+    const index = parseInt(key, 10);
+    if (toggled[index]) {
+      const toggle = tocList.querySelector(`[data-chapter-index="${index}"]`);
+      if (toggle) {
+        toggle.textContent = "−";
+        toggleRows(index, true, chapterIndices, state.headings);
+      }
+    }
+  });
+
+  // Add click handler to rows to hide tooltip on click
+  tocList.querySelectorAll(".toc-item").forEach((item) => {
+    item.addEventListener("click", (e) => {
+      if (e.target.classList.contains("toc-item__toggle")) return;
+      hideTocTooltip();
+    });
+  });
+}
+
+// Toggle rows visibility between chapter indices
+function toggleRows(chapterIndex, hide, chapterIndices, headings) {
+  const allRows = tocList.querySelectorAll(".toc-item-row");
+  const allItems = tocList.querySelectorAll(".toc-item");
+  const chapterHeading = allItems[chapterIndex];
+  if (!chapterHeading) return;
+
+  const chapterPos = headings.findIndex(
+    (h) => h.id === chapterHeading.dataset.headingId
+  );
+  if (chapterPos === -1) return;
+
+  const nextChapterPos = Array.from(chapterIndices).find(
+    (ci) => ci > chapterPos
+  );
+
+  allRows.forEach((row) => {
+    const item = row.querySelector(".toc-item");
+    if (!item) return;
+
+    const headingIndex = Array.from(allItems).indexOf(item);
+
+    let withinChapter = false;
+    if (nextChapterPos !== undefined) {
+      // Normal case: collapse only until the next chapter
+      withinChapter = headingIndex > chapterPos && headingIndex < nextChapterPos;
+    } else {
+      // Last chapter: collapse only direct children (level > 2)
+      // Stop when we hit a heading of level <= 2 (new major section)
+      const headingLevel = Number(item.dataset.level);
+      if (headingIndex > chapterPos && headingLevel > 2) {
+        // Check that all headings between chapterPos and headingIndex are level > 2
+        let isDirectChild = true;
+        for (let i = chapterPos + 1; i < headingIndex; i++) {
+          const intermediateItem = allItems[i];
+          if (intermediateItem && Number(intermediateItem.dataset.level) <= 2) {
+            isDirectChild = false;
+            break;
+          }
+        }
+        withinChapter = isDirectChild;
+      }
+    }
+
+    if (withinChapter) {
+      row.classList.toggle("is-collapsed", hide);
+      item.classList.toggle("collapsed", hide);
+    }
+  });
 }
 
 function compactTocLabel(heading, index) {
