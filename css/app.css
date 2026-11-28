@@ -335,6 +335,8 @@ a {
   font-size: 0.84rem;
   font-weight: 800;
   letter-spacing: -0.02em;
+  justify-content: center;
+  text-align: center;
 }
 
 .icon-button--wide {
@@ -398,7 +400,13 @@ a {
 .font-controls {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+}
+
+@media (min-width: 641px) {
+  .font-controls {
+    gap: 8px;
+  }
 }
 
 .font-controls__label {
@@ -618,11 +626,10 @@ a {
   text-align: justify;
 }
 
-@media (max-width: 640px) {
-  .doc-sheet p {
-    text-align: left;
-  }
-}
+/* ---------- Texto justificado en todos los anchos ---------- */
+/* El texto mantiene text-align: justify en todos los tamaños.
+   Para pantallas estrechas, el navegador ajusta automáticamente
+   el espaciado con hyphens si está disponible. */
 
 .doc-sheet .bibliography-entry {
   margin-bottom: 0.8em;
@@ -1161,6 +1168,40 @@ a {
   font-size: 0.84rem;
   font-weight: 650;
   line-height: 1.5;
+}
+
+.toc-item__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.toc-item__toggle:hover {
+  background: var(--surface-soft);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.toc-item__toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.toc-item-row.is-collapsed {
+  display: none;
 }
 
 .media-list-item {
@@ -1826,6 +1867,7 @@ a {
   .icon-button--wide {
     width: 44px;
     padding: 0;
+    justify-content: center;
   }
 
   .icon-button__label,
