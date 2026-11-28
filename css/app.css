@@ -1240,8 +1240,9 @@ a {
 
 .media-list-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 24px minmax(0, 1fr);
   align-items: center;
+  gap: 8px;
   padding: 12px 10px;
   font-family: var(--font-ui);
 }
@@ -1267,6 +1268,36 @@ a {
 .media-list-item__type {
   color: var(--text-faint);
   font-size: 0.7rem;
+}
+
+.media-list-item__section {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-list-item__provider {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.media-list-item__provider[data-provider="youtube"] {
+  color: var(--accent);
+}
+
+.media-list-item__provider[data-provider="instagram"] {
+  color: var(--link);
 }
 
 .navigation-empty {

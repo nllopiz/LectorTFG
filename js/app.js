@@ -316,6 +316,20 @@ function showReader(headings, { focus = true } = {}) {
 
 /* ---------- Índice y lista de medios ---------- */
 
+function nearestHeadingFor(link) {
+  // Walk backwards in the document to find the closest preceding heading
+  const allHeadings = Array.from(docContent.querySelectorAll(HEADING_SELECTOR));
+  let nearest = null;
+  for (const h of allHeadings) {
+    if (h.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      nearest = h;
+    } else {
+      break;
+    }
+  }
+  return nearest;
+}
+
 function extractMedia() {
   const unique = new Map();
 
@@ -327,6 +341,12 @@ function extractMedia() {
     }
 
     if (!unique.has(media.key)) {
+      // Add chapter/section context
+      const heading = nearestHeadingFor(link);
+      if (heading) {
+        media.section = heading.textContent.trim();
+        media.sectionId = heading.id;
+      }
       unique.set(media.key, media);
     }
   });
@@ -603,8 +623,24 @@ function renderMediaList() {
     type.className = "media-list-item__type";
     type.textContent = TYPE_LABELS[media.type] || media.type;
 
-    copy.append(label, type);
-    item.append(copy);
+    // Add section context
+    if (media.section) {
+      const section = document.createElement("span");
+      section.className = "media-list-item__section";
+      section.textContent = media.section;
+      copy.append(label, section, type);
+    } else {
+      copy.append(label, type);
+    }
+
+    // Add provider icon
+    const providerIcon = document.createElement("span");
+    providerIcon.className = "media-list-item__provider";
+    providerIcon.textContent = media.provider === "youtube" ? "▶" : "◉";
+    providerIcon.setAttribute("aria-hidden", "true");
+    providerIcon.dataset.provider = media.provider;
+
+    item.append(providerIcon, copy);
     listItem.append(item);
     mediaList.append(listItem);
   });
