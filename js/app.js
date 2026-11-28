@@ -137,11 +137,22 @@ function announce(message) {
 function showToast(message, tone = "info", duration = 6500) {
   const toast = document.createElement("div");
   const text = document.createElement("p");
+  const close = document.createElement("button");
 
   toast.className = `toast toast--${tone}`;
   toast.setAttribute("role", tone === "error" ? "alert" : "status");
   text.textContent = message;
-  toast.append(text);
+
+  close.type = "button";
+  close.className = "toast__close";
+  close.setAttribute("aria-label", "Cerrar aviso");
+  close.textContent = "×";
+  close.addEventListener("click", () => {
+    toast.classList.add("is-leaving");
+    window.setTimeout(() => toast.remove(), motionQuery.matches ? 0 : 240);
+  });
+
+  toast.append(text, close);
   toastRegion.append(toast);
 
   // Cada aviso programa su propia salida; uno nuevo no cancela los anteriores.
@@ -1274,7 +1285,7 @@ function restoreReadingPosition() {
           showToast(
             "Se retomó la lectura desde tu última posición.",
             "info",
-            4000,
+            3000,
           );
           announce("Se retomó la lectura desde tu última posición.");
         }
