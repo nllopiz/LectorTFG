@@ -1109,7 +1109,7 @@ a {
     var(--accent) 0deg 90deg,
     transparent 90deg 360deg);
   content: "";
-  transform: translateY(-60%) translateX(-20%) scaleY(-1);
+  transform: translateY(-50%) translateX(-20%) scaleY(-1);
 }
 
 .toc-item[data-level="1"]::before {
@@ -1193,31 +1193,35 @@ a {
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
+/* ---------- Columna fija de iconos ---------- */
+/* La columna de iconos ocupa 20px fijos. El texto empieza siempre
+   en la misma posición independientemente del ancho del icono. */
+
 /* Hide triangle marker for chapters that have a toggle */
 .toc-item.has-toggle::before {
   display: none;
 }
 
-/* Increase left padding for chapters with toggle */
-.toc-item.has-toggle[data-level="2"] {
-  padding-left: 32px;
-}
+/* Position toggle centered in the fixed 20px icon column */
+.toc-item.has-toggle[data-level="2"] .toc-item__toggle { left: 8px; }
+.toc-item.has-toggle[data-level="3"] .toc-item__toggle { left: 22px; }
+.toc-item.has-toggle[data-level="4"] .toc-item__toggle { left: 36px; }
+.toc-item.has-toggle[data-level="5"] .toc-item__toggle { left: 50px; }
+.toc-item.has-toggle[data-level="6"] .toc-item__toggle { left: 64px; }
 
-.toc-item.has-toggle[data-level="3"] {
-  padding-left: 46px;
-}
+/* Triangle with a bit more left margin than toggle */
+.toc-item:not(.has-toggle)[data-level="2"]::before { left: 13px; }
+.toc-item:not(.has-toggle)[data-level="3"]::before { left: 26px; }
+.toc-item:not(.has-toggle)[data-level="4"]::before { left: 40px; }
+.toc-item:not(.has-toggle)[data-level="5"]::before { left: 54px; }
+.toc-item:not(.has-toggle)[data-level="6"]::before { left: 68px; }
 
-.toc-item.has-toggle[data-level="4"] {
-  padding-left: 60px;
-}
-
-.toc-item.has-toggle[data-level="5"] {
-  padding-left: 74px;
-}
-
-.toc-item.has-toggle[data-level="6"] {
-  padding-left: 88px;
-}
+/* Text starts at the same position for both (icon column + 4px gap) */
+.toc-item[data-level="2"] { padding-left: 32px; }
+.toc-item[data-level="3"] { padding-left: 46px; }
+.toc-item[data-level="4"] { padding-left: 60px; }
+.toc-item[data-level="5"] { padding-left: 74px; }
+.toc-item[data-level="6"] { padding-left: 88px; }
 
 .toc-item__toggle:hover {
   background: var(--surface-soft);
