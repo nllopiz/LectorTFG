@@ -45,7 +45,7 @@
   --surface-soft: #DED4A9;
   --text: #4E381E;
   --text-muted: #6C5535;
-  --text-faint: #806A48;
+  --text-faint: #6C5535;
   --border: #C5B58A;
   --border-strong: #9B8052;
   --accent: #70A184;
@@ -56,6 +56,8 @@
   --link-hover: #2F5A43;
   --focus: #36604A;
   --cover-accent: #70A184;
+  /* contraste portada claro: #3F6B55 sobre #F1DDB4 = 4.57:1 */
+  :root[data-theme="light"] .document-cover .doc-kicker { color: #3F6B55; }
   --danger: #7A4934;
   --warning-bg: #F1DDB4;
   --warning-border: #B08A50;
@@ -86,7 +88,7 @@
   --surface-soft: #59472D;
   --text: #F1DDB4;
   --text-muted: #CDBD96;
-  --text-faint: #B8A983;
+  --text-faint: #CDBD96;
   --border: #6C5535;
   --border-strong: #9B8052;
   --accent: #70A184;
@@ -614,6 +616,12 @@ a {
   margin: 0 0 1.08em;
   text-indent: 2em;
   text-align: justify;
+}
+
+@media (max-width: 640px) {
+  .doc-sheet p {
+    text-align: left;
+  }
 }
 
 .doc-sheet .bibliography-entry {
