@@ -1613,6 +1613,12 @@ function createInstagramEmbed(media) {
     mediaStage.classList.add("is-ready");
     mediaStage.setAttribute("aria-busy", "false");
 
+    // Hide the "waiting" message when ready
+    if (!mediaExternal.hidden) {
+      mediaFallbackMessage.style.display = "none";
+      mediaFallbackPeriod.style.display = "none";
+    }
+
     if (instagramObserver) {
       instagramObserver.disconnect();
       instagramObserver = null;
@@ -1708,6 +1714,11 @@ function createIframe(media) {
       iframe.removeAttribute("aria-hidden");
       mediaStage.classList.add("is-ready");
       mediaStage.setAttribute("aria-busy", "false");
+      // Hide the "waiting" message when ready
+      if (!mediaExternal.hidden) {
+        mediaFallbackMessage.style.display = "none";
+        mediaFallbackPeriod.style.display = "none";
+      }
     },
     { once: true },
   );
@@ -1798,6 +1809,9 @@ function openMedia(media, trigger) {
     mediaFallbackMessage.textContent =
       "Espera unos segundos mientras se carga el contenido."; // Si no se reproduce aquí, puedes";
     mediaFallbackPeriod.hidden = false;
+    // Reset visibility for new media
+    mediaFallbackMessage.style.display = "";
+    mediaFallbackPeriod.style.display = "";
   } else {
     mediaExternal.hidden = true;
     mediaExternal.removeAttribute("href");

@@ -1454,6 +1454,12 @@ a {
   .media-stage iframe.instagram-media-rendered {
     height: 100% !important;
   }
+
+  /* Instagram: scroll interno en el stage para móviles */
+  .media-stage {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 .media-stage.is-ready iframe {
