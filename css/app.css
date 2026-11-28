@@ -1279,6 +1279,15 @@ a {
   white-space: nowrap;
 }
 
+.media-list-item__chapter {
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .media-list-item__provider {
   display: grid;
   place-items: center;

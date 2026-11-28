@@ -330,6 +330,20 @@ function nearestHeadingFor(link) {
   return nearest;
 }
 
+function nearestH2For(link) {
+  // Walk backwards in the document to find the closest preceding H2
+  const allH2s = Array.from(docContent.querySelectorAll("h2"));
+  let nearest = null;
+  for (const h of allH2s) {
+    if (h.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      nearest = h;
+    } else {
+      break;
+    }
+  }
+  return nearest;
+}
+
 function extractMedia() {
   const unique = new Map();
 
@@ -346,6 +360,12 @@ function extractMedia() {
       if (heading) {
         media.section = heading.textContent.trim();
         media.sectionId = heading.id;
+      }
+      // Add nearest H2 (chapter) context
+      const h2 = nearestH2For(link);
+      if (h2) {
+        media.chapter = h2.textContent.trim();
+        media.chapterId = h2.id;
       }
       unique.set(media.key, media);
     }
@@ -623,15 +643,25 @@ function renderMediaList() {
     type.className = "media-list-item__type";
     type.textContent = TYPE_LABELS[media.type] || media.type;
 
-    // Add section context
-    if (media.section) {
+    // Add chapter (H2) context
+    if (media.chapter) {
+      const chapter = document.createElement("span");
+      chapter.className = "media-list-item__chapter";
+      chapter.textContent = media.chapter;
+      copy.append(label, chapter);
+    } else {
+      copy.append(label);
+    }
+
+    // Add section context (only if different from chapter)
+    if (media.section && media.section !== media.chapter) {
       const section = document.createElement("span");
       section.className = "media-list-item__section";
       section.textContent = media.section;
-      copy.append(label, section, type);
-    } else {
-      copy.append(label, type);
+      copy.append(section);
     }
+
+    copy.append(type);
 
     // Add provider icon
     const providerIcon = document.createElement("span");
