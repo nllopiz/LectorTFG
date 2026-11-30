@@ -5,6 +5,7 @@
 
 import { prepareDocument } from "./document.js";
 import { buildHash, parseHashTarget } from "./hash.js";
+import { setupImageReveal } from "./reveal.js";
 import { getVideoAnalysis, isVideoAnalysesData } from "./video-analyses.js";
 
 import {
@@ -2168,5 +2169,11 @@ if (initialHashTarget) {
 window.requestAnimationFrame(() => {
   window.requestAnimationFrame(() => {
     document.documentElement.classList.remove("no-transitions");
+    setupImageReveal({
+      container: docContent,
+      root: docPane,
+      motionQuery,
+      documentElement: document.documentElement,
+    });
   });
 });

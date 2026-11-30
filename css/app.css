@@ -483,6 +483,7 @@ a {
   border: 0;
   background: var(--backdrop-color);
   backdrop-filter: var(--backdrop-blur);
+  animation: backdrop-in 220ms ease;
 }
 
 .doc-pane {
@@ -533,6 +534,13 @@ a {
   overflow: hidden;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+  transform: translateY(10px);
+  transition: transform var(--dur-close) var(--ease);
+}
+
+.media-panel.is-open .media-panel__inner {
+  transform: translateY(0);
+  transition-duration: var(--dur-open);
 }
 
 /* ---------- Contenido ---------- */
@@ -815,8 +823,8 @@ a {
   margin-top: 2.4em;
   padding-top: 1.1em;
   border-top: 1px solid var(--border);
-  color: var(--text-faint);
-  /*font-size: 0.7em;*/
+  /*color: var(--text-faint);
+  font-size: 0.7em;*/
   font-family: var(--font-ui);
   line-height: 1.6;
 }
@@ -884,6 +892,26 @@ a {
   height: auto;
   margin: 1.35em auto;
   border-radius: 10px;
+}
+
+/* Reveal de imágenes al entrar en el área visible (js/reveal.js).
+   reveal-init.js agrega la clase antes del primer pintado para evitar
+   que las imágenes se muestren y vuelvan a ocultarse. */
+html.reveal-ready .doc-content img {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 600ms var(--ease),
+    transform 600ms var(--ease);
+}
+
+html.reveal-ready .doc-content img.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.reveal-ready .document-cover img {
+  transition-duration: 900ms;
 }
 
 .doc-content figure {
@@ -1015,6 +1043,14 @@ a {
   background: var(--surface);
   color: var(--text);
   box-shadow: -24px 0 60px rgb(61 48 25 / 0.16);
+}
+
+.navigation-dialog[open] {
+  animation: dialog-slide-in 260ms var(--ease);
+}
+
+.navigation-dialog[open]::backdrop {
+  animation: backdrop-in 220ms ease;
 }
 
 .navigation-dialog::backdrop {
@@ -1656,6 +1692,12 @@ a {
 .media-analysis-dialog[open] {
   display: flex;
   flex-direction: column;
+  transform-origin: top right;
+  animation: dialog-pop-in 240ms var(--ease);
+}
+
+.media-analysis-dialog[open]::backdrop {
+  animation: backdrop-in 220ms ease;
 }
 
 .media-analysis-dialog::backdrop {
@@ -2031,6 +2073,28 @@ a {
 
 
 
+/* ---------- Animaciones de entrada ---------- */
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+@keyframes dialog-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+
 /* ---------- Movimiento reducido ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2046,6 +2110,12 @@ a {
 
   .media-skeleton::before {
     background: var(--border);
+  }
+
+  html.reveal-ready .doc-content img {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
@@ -2072,6 +2142,12 @@ a {
     --accent: #ddd;
     --accent-soft: #eee;
     --shadow-soft: none;
+  }
+
+  html.reveal-ready .doc-content img {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   html,
