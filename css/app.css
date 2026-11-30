@@ -654,7 +654,6 @@ a {
   /*background: var(--surface-soft);*/
   color: var(--text-muted);
   font-size: 0.86em;
-  font-style: italic;
   line-height: 1.62;
   text-indent: 0;
   text-align: right;
@@ -817,7 +816,7 @@ a {
   padding-top: 1.1em;
   border-top: 1px solid var(--border);
   color: var(--text-faint);
-  font-size: 0.7em;
+  /*font-size: 0.7em;*/
   font-family: var(--font-ui);
   line-height: 1.6;
 }
